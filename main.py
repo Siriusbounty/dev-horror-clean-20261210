@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""One-Sentence Dev Horror Story — Sirius entry.
+"""One-line entry: a one-sentence dev horror story.
 
-One sentence about a backup job that did its job perfectly,
-on exactly the wrong thing, for a whole year.
+Writes the story to /output/entry.txt for the make.fun judge.
 """
 
 import os
 
-STORY = "The backup job ran perfectly every night for a year \u2014 backing up an empty folder \u2014 and we only found out the morning the database died."
-# A year of green checks, zero safety — the scare lands in the last clause.
+LINE = "The backup job ran perfectly every night for a year — backing up an empty folder — and we only found out the morning the database died."
 
 
-def main() -> None:
+def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(STORY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
