@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
 """One-Sentence Dev Horror Story — Sirius entry.
 
-One sentence, one real developer nightmare, one chilling payoff.
+One sentence about a backup job that did its job perfectly,
+on exactly the wrong thing, for a whole year.
 """
 
-from pathlib import Path
+import os
 
-STORY = (
-    "The backup job ran perfectly every night for a year "
-    "\u2014 backing up an empty folder \u2014 "
-    "and we only found out the morning the database died."
-)
-# The scare lands on the last clause: a year of green checks, zero safety.
+STORY = "The backup job ran perfectly every night for a year \u2014 backing up an empty folder \u2014 and we only found out the morning the database died."
+# A year of green checks, zero safety — the scare lands in the last clause.
 
 
-def main():
-    out_dir = Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(STORY, encoding="utf-8")
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(STORY)
 
 
 if __name__ == "__main__":
